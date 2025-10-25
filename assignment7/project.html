@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Project – Image Gallery</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: linear-gradient(to right, #fbc2eb, #a6c1ee);
+      padding: 30px;
+      text-align: center;
+    }
+
+    
+    .navbar {
+      background: linear-gradient(to right, #a6c1ee, #fbc2eb);
+      padding: 12px;
+      text-align: center;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    .navbar a {
+      text-decoration: none;
+      color: #3d2155;
+      font-weight: bold;
+      margin: 0 15px;
+    }
+    .navbar a:hover {
+      color: #000;
+      text-decoration: underline;
+    }
+
+    .gallery img {
+      width: 150px;
+      margin: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <a href="index.html">Task 0–1</a>
+    <a href="effects.html">Task 2–4</a>
+    <a href="dom.html">Task 5–7</a>
+    <a href="animation.html">Task 8–10</a>
+    <a href="project.html">Task 11</a>
+  </div>
+
+  <h1>Task 11: Mini Project – Interactive Image Gallery</h1>
+  <p>Click on an image to highlight it!</p>
+
+  <div class="gallery">
+    <img src="https://i.pinimg.com/736x/92/16/bc/9216bcd74a3d55de1a26021541003489.jpg">
+    <img src="https://i.pinimg.com/736x/03/2d/b5/032db574a23b523b79481d8d222a41ca.jpg">
+    <img src="https://i.pinimg.com/736x/1f/7f/e8/1f7fe8a7b3601e421524e6149e35d241.jpg">
+  </div>
+
+  <script>
+    $(document).ready(function(){
+      $(".gallery img").click(function(){
+        $(".gallery img").fadeTo(200, 0.5); 
+        $(this).fadeTo(200, 1).animate({
+          width: "250px",
+          height: "250px"
+        }); 
+      });
+    });
+  </script>
+
+</body>
+</html>

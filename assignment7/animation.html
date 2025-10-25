@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>jQuery Animation</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <style>
+    body { font-family: Arial; margin: 30px; }
+
+    
+    .navbar {
+      background: linear-gradient(to right, #a6c1ee, #fbc2eb);
+      padding: 12px;
+      text-align: center;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    .navbar a {
+      text-decoration: none;
+      color: #3d2155;
+      font-weight: bold;
+      margin: 0 15px;
+    }
+    .navbar a:hover {
+      color: #000;
+      text-decoration: underline;
+    }
+
+    #box {
+      width: 100px;
+      height: 100px;
+      background: blue;
+      position: relative;
+      border-radius: 10px;
+    }
+    button {
+      padding: 8px 12px;
+      border: none;
+      border-radius: 5px;
+      background: #5b2e90;
+      color: white;
+      cursor: pointer;
+      margin: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  
+  <div class="navbar">
+    <a href="index.html">Task 0–1</a>
+    <a href="effects.html">Task 2–4</a>
+    <a href="dom.html">Task 5–7</a>
+    <a href="animation.html">Task 8–10</a>
+    <a href="project.html">Task 11</a>
+  </div>
+
+  <h1>Task 8–10: jQuery Animations</h1>
+
+  <div id="box"></div>
+  <br>
+  <button id="animate">Animate</button>
+  <button id="sequence">Sequential</button>
+  <button id="combo">Combined</button>
+
+  <script>
+    $(document).ready(function(){
+      // Task 8 – Basic Animation
+      $("#animate").click(function(){
+        $("#box").animate({left:"250px", width:"200px", height:"200px"});
+      });
+
+      // Task 9 – Sequential Animation
+      $("#sequence").click(function(){
+        $("#box")
+          .animate({left:"200px"}, 400)
+          .animate({top:"150px"}, 400)
+          .animate({left:"0px", top:"0px"}, 400);
+      });
+
+      // Task 10 – Combined Animation
+      $("#combo").click(function(){
+        $("#box").animate({
+          left: "200px",
+          opacity: "0.5",
+          height: "150px",
+          width: "150px"
+        }, 800);
+      });
+    });
+  </script>
+
+</body>
+</html>

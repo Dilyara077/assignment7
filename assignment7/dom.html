@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>jQuery DOM Manipulation</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    .navbar {
+      background: linear-gradient(to right, #a6c1ee, #fbc2eb);
+      padding: 12px;
+      text-align: center;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    .navbar a {
+      text-decoration: none;
+      color: #3d2155;
+      font-weight: bold;
+      margin: 0 15px;
+    }
+    .navbar a:hover { color: #000; text-decoration: underline; }
+  </style>
+</head>
+<body style="font-family: Arial; margin: 30px;">
+
+  <div class="navbar">
+    <a href="index.html">Task 0–1</a>
+    <a href="effects.html">Task 2–4</a>
+    <a href="dom.html">Task 5–7</a>
+    <a href="animation.html">Task 8–10</a>
+    <a href="project.html">Task 11</a>
+  </div>
+
+  <h1>Task 5–7: DOM Manipulation</h1>
+
+  <!-- Add/Remove -->
+  <ul id="list"><li>Item 1</li><li>Item 2</li></ul>
+  <button id="add">Add Item</button>
+  <button id="remove">Remove Item</button>
+
+  <!-- Attributes -->
+  <br><br>
+  <img id="photo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIiJLJcnz9aRhD-07426KOA3o-DuRQcTQqNw&s">
+  <a id="link" href="https://ru.pinterest.com/" target="_blank">Go to Pinterest</a><br>
+  <button id="changeImg">Change Image</button>
+  <button id="changeLink">Change Link</button>
+
+  <!-- Form Interaction -->
+  <br><br>
+  <form>
+    Name: <input type="text" id="name"><br><br>
+    Email: <input type="text" id="email"><br><br>
+  </form>
+  <p id="output"></p>
+
+  <script>
+    $(document).ready(function(){
+      $("#add").click(function(){ $("#list").append("<li>New Item</li>"); });
+      $("#remove").click(function(){ $("#list li:last").remove(); });
+      $("#changeImg").click(function(){ $("#photo").attr("src", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9LKzRa92aJv3nL7YSYejFC7BOOnvFkPYESg&s"); });
+      $("#changeLink").click(function(){ $("#link").attr("href", "https://open.spotify.com/").text("Go to Spotify"); });
+      $("input").on("keyup", function(){
+        const name = $("#name").val();
+        const email = $("#email").val();
+        $("#output").text("Name: " + name + " | Email: " + email);
+      });
+    });
+  </script>
+
+</body>
+</html>
+

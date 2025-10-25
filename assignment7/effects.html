@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>jQuery Effects</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body { font-family: Arial; margin: 30px; }
+
+    .navbar {
+      background: linear-gradient(to right, #a6c1ee, #fbc2eb);
+      padding: 12px;
+      text-align: center;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    .navbar a {
+      text-decoration: none;
+      color: #3d2155;
+      font-weight: bold;
+      margin: 0 15px;
+    }
+    .navbar a:hover { color: #000; text-decoration: underline; }
+
+    button { margin: 5px; padding: 8px 12px; border: none; background: #5b2e90; color: white; border-radius: 5px; cursor: pointer; }
+    img { width: 150px; display: block; margin-top: 10px; }
+    #panel { display:none; background:#eee; padding:20px; border-radius:10px; width:250px; margin-top:10px; }
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <a href="index.html">Task 0–1</a>
+    <a href="effects.html">Task 2–4</a>
+    <a href="dom.html">Task 5–7</a>
+    <a href="animation.html">Task 8–10</a>
+    <a href="project.html">Task 11</a>
+  </div>
+
+  <h1>Task 2–4: jQuery Effects</h1>
+
+  <h3>Hide / Show / Toggle</h3>
+  <p id="text">It's web technology.</p>
+  <button id="hide">Hide</button>
+  <button id="show">Show</button>
+  <button id="toggle">Toggle</button>
+
+  <h3>Fade In / Out / Toggle</h3>
+  <img id="img" src="https://i.pinimg.com/736x/93/e4/48/93e448d08277d1d2cac0ff91888ffdda.jpg" alt="demo">
+  <button id="fadeIn">Fade In</button>
+  <button id="fadeOut">Fade Out</button>
+  <button id="fadeToggle">Fade Toggle</button>
+
+  <h3>Slide Effect</h3>
+  <button id="slideToggle">Toggle Panel</button>
+  <div id="panel">Our teacher is best!</div>
+
+  <script>
+    $(document).ready(function(){
+      $("#hide").click(function(){ $("#text").hide(); });
+      $("#show").click(function(){ $("#text").show(); });
+      $("#toggle").click(function(){ $("#text").toggle(); });
+      $("#fadeIn").click(function(){ $("#img").fadeIn(1000); });
+      $("#fadeOut").click(function(){ $("#img").fadeOut(1000); });
+      $("#fadeToggle").click(function(){ $("#img").fadeToggle(1000); });
+      $("#slideToggle").click(function(){ $("#panel").slideToggle(500); });
+    });
+  </script>
+
+</body>
+</html>
